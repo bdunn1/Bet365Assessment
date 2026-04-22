@@ -7,25 +7,20 @@ test('Mens category has the expected clothing categories', async ({ page }) => {
 
   const po = new PageObject(page);
 
-  await page.locator(po.collapse).all();
+  await page.locator(po.menHeading).click();
 
-  //Expect the Tshirts and Jeans category
-  const categories = await page.locator(po.menCategories).all();
+  const menCategories = page.locator(po.menCategories);
+  await expect(menCategories).toHaveCount(2);
 
-  await expect(categories.length).toEqual(2);
-  let menCategories = [];
-  for (let c of categories) {
-    menCategories.push((await c.textContent())?.trim());
-  }
+  await expect(menCategories.nth(0)).toContainText("Tshirts");
+  await expect(menCategories.nth(1)).toContainText("Jeans");
 
-  await expect(menCategories).toBe(["TSHIRTS", "JEANS"]);
-  
-  for (let c of categories) {
-    await expect(c).toBeVisible();
+  for (const category of await menCategories.all()) {
+    await expect(category).toBeVisible();
   }
 });
 
 // 1.4 FIXME
 test.skip("A user can successfully add an item to their cart", async () => {
-  
+
 })
