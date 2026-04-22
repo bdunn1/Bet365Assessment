@@ -13,22 +13,21 @@ test("Status Code 200", async ({request}) => {
     const actualCategories = [...new Set(products.map((p: any) => p.category.category))];
 
     expect(actualCategories).toEqual(expect.arrayContaining(expectedCategories));
-})
+});
 
 // 1.2 FIXME
-test("GET requests succeed", async ({ request }) => {
-    let response = await request.get("https://automationexercise.com/api/productsList");
+test.describe("GET requests succeed", () => {
+    const endpoints = [
+        { name: "productsList", url: "https://automationexercise.com/api/productsList" },
+        { name: "brandsList", url: "https://automationexercise.com/api/brandsList" },
+        { name: "getUserDetailByEmail", url: "https://automationexercise.com/api/getUserDetailByEmail?email=test@test.com" },
+    ];
 
-    const responseCode = (await response.json()).responseCode;
-    expect(responseCode).toBe(200);
-
-    response = await request.get("https://automationexercise.com/api/brandsList");
-
-    const responseCode1 = (await response.json()).responseCode;
-    expect(responseCode1).toEqual(200);
-
-    response = await request.get("https://automationexercise.com/api/getUserDetailByEmail?email=test@test.com");
-
-    const responseCode2 = (await response.json()).responseCode;
-    expect(responseCode2).toEqual(200);
-})
+    for (const { name, url } of endpoints) {
+        test(`${name} returns 200`, async ({ request }) => {
+            const response = await request.get(url);
+            const { responseCode } = await response.json();
+            expect(responseCode).toBe(200);
+        });
+    }
+});
