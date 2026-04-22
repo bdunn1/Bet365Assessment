@@ -8,10 +8,11 @@ test("Status Code 200", async ({request}) => {
 
     expect(responseCode).toBe(200);
     expect(products.length).toEqual(34);
-    for (let p of products) {
-        const category = p.category;
-        expect(category.category).toBe("Saree");
-    }
+
+    const expectedCategories = ["Tops", "Tshirts", "Dress", "Tops & Shirts", "Jeans", "Saree"];
+    const actualCategories = [...new Set(products.map((p: any) => p.category.category))];
+
+    expect(actualCategories).toEqual(expect.arrayContaining(expectedCategories));
 })
 
 // 1.2 FIXME
