@@ -17,10 +17,15 @@ export class PageObject {
     readonly cartPrice: string = ".cart_price p";
     readonly cartQuantity: string = ".cart_quantity button";
     readonly cartTotalPrice: string = ".cart_total_price";
+    readonly emptyCart: string = "#empty_cart";
 
     readonly page: Page;
 
     constructor(page: Page) {
         this.page = page;
+    }
+
+    async blockAds() {
+        await this.page.route(/googlesyndication|doubleclick/, route => route.abort());
     }
 }
