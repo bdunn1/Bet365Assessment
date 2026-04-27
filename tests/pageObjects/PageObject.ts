@@ -11,4 +11,8 @@ export class PageObject {
     constructor(page: Page) {
         this.page = page;
     }
+
+    async clickMen(): Promise<void> {
+        await this.page.locator(this.men).click();
+    }
 }

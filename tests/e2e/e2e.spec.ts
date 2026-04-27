@@ -18,7 +18,10 @@ test('Mens category has the expected clothing categories', async ({ page }) => {
     menCategories.push((await c.textContent())?.trim());
   }
 
-  await expect(menCategories).toBe(["TSHIRTS", "JEANS"]);
+  // commentary: case specific issue, and change assertion for JS object identity reasons
+  await expect(menCategories).toEqual(["Tshirts", "Jeans"]);
+
+  po.clickMen
   
   for (let c of categories) {
     await expect(c).toBeVisible();
