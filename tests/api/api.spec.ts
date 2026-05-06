@@ -31,20 +31,16 @@ test("Status Code 200", async ({request}) => {
     expect(products[0]).toHaveProperty('name');
 });
 
-// 1.2 FIXME
 test("GET requests succeed", async ({ request }) => {
-    let response = await request.get("https://automationexercise.com/api/productsList");
+    const endpoints = [
+        "https://automationexercise.com/api/productsList",
+        "https://automationexercise.com/api/brandsList", 
+        "https://automationexercise.com/api/getUserDetailByEmail?email=test@test.com"
+    ];
 
-    const responseCode = (await response.json()).responseCode;
-    expect(responseCode).toBe(200);
-
-    response = await request.get("https://automationexercise.com/api/brandsList");
-
-    const responseCode1 = (await response.json()).responseCode;
-    expect(responseCode1).toEqual(200);
-
-    response = await request.get("https://automationexercise.com/api/getUserDetailByEmail?email=test@test.com");
-
-    const responseCode2 = (await response.json()).responseCode;
-    expect(responseCode2).toEqual(200);
-})
+    for (let endpoint of endpoints) {
+        const response = await request.get(endpoint);
+        const { responseCode } = await response.json();
+        expect(responseCode).toBe(200);
+    }
+});
