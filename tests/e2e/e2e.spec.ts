@@ -1,25 +1,25 @@
 import { test, expect } from '@playwright/test';
 import { PageObject } from '../pageObjects/PageObject';
 
-// 1.3 FIXME
 test('Mens category has the expected clothing categories', async ({ page }) => {
   await page.goto('https://automationexercise.com/');
 
   const po = new PageObject(page);
 
-  await page.locator(po.collapse).all();
+  await page.locator('.category-products a[href="#Men"]').evaluate((element: HTMLElement) => element.click());
+  await expect(page.locator(po.men)).toHaveClass(/in/);
 
-  //Expect the Tshirts and Jeans category
   const categories = await page.locator(po.menCategories).all();
 
-  await expect(categories.length).toEqual(2);
+  expect(categories.length).toBe(2);
   let menCategories = [];
   for (let c of categories) {
-    menCategories.push((await c.textContent())?.trim());
+    const text = await c.textContent();
+    menCategories.push(text?.trim() ?? '');
   }
 
-  await expect(menCategories).toBe(["TSHIRTS", "JEANS"]);
-  
+  expect(menCategories).toEqual(["Tshirts", "Jeans"]);
+
   for (let c of categories) {
     await expect(c).toBeVisible();
   }
